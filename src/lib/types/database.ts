@@ -34,3 +34,33 @@ export interface Profile {
 export interface ProfileWithLocation extends Profile {
   home_base: Pick<Location, "id" | "name" | "type"> | null;
 }
+
+// ─── Absensi (Phase 2) ───────────────────────────────────────────────────────
+
+export type AttendanceType = "masuk" | "pulang";
+
+export interface AttendanceRecord {
+  id: string;
+  user_id: string;
+  location_id: string;
+  type: AttendanceType;
+  recorded_at: string;
+  device_latitude: number;
+  device_longitude: number;
+  selfie_path: string;
+  is_exception: boolean;
+  exception_reason: string | null;
+  exception_review_status: "pending" | "approved" | "rejected" | null;
+  exception_reviewed_by: string | null;
+  exception_reviewed_at: string | null;
+  exception_review_note: string | null;
+  is_late: boolean;
+  late_minutes: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+// Record absensi yang sudah digabung dengan data lokasi — dipakai di /riwayat.
+export interface AttendanceRecordWithLocation extends AttendanceRecord {
+  location: Pick<Location, "id" | "name" | "type"> | null;
+}

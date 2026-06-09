@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { AppHeader } from "@/components/app-header";
+import { CrewNav } from "@/components/crew-nav";
 
 const LOCATION_TYPE_LABELS: Record<string, string> = {
   cabang: "Cabang",
@@ -14,11 +15,13 @@ export default async function ProfilPage() {
   const { profile, email } = { profile: currentUser.profile, email: currentUser.email };
   const homeBase = profile.home_base;
 
+  const isCrew = profile.role === "crew";
+
   return (
     <div className="flex min-h-full flex-1 flex-col bg-zinc-50">
       <AppHeader profile={profile} />
 
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-8">
+      <main className={`mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-6 py-8 ${isCrew ? "pb-24" : ""}`}>
         <div>
           <h1 className="text-2xl font-bold text-zinc-900">Profil Saya</h1>
           <p className="mt-1 text-sm text-zinc-500">
@@ -67,6 +70,7 @@ export default async function ProfilPage() {
           )}
         </section>
       </main>
+      {isCrew && <CrewNav />}
     </div>
   );
 }

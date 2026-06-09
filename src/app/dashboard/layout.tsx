@@ -15,7 +15,7 @@ export default async function DashboardLayout({
 
   const { profile } = currentUser;
   if (profile.role !== "admin" && profile.role !== "kepala_toko") {
-    redirect("/profil");
+    redirect("/absen");
   }
 
   const navItems = [

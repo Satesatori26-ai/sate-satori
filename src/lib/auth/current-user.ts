@@ -49,6 +49,6 @@ export function homeRouteForRole(role: ProfileWithLocation["role"]): string {
       return "/dashboard";
     case "crew":
     default:
-      return "/profil";
+      return "/absen";
   }
 }
