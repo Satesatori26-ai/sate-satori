@@ -1,12 +1,11 @@
 "use client";
 
 import { useActionState, useEffect } from "react";
+import { createLocation, updateLocation } from "./actions";
 import {
-  createLocation,
-  updateLocation,
   initialLocationFormState,
   type LocationFormState,
-} from "./actions";
+} from "./types";
 import type { Location } from "@/lib/types/database";
 
 interface LocationFormProps {

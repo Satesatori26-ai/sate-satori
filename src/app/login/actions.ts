@@ -4,18 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { homeRouteForRole } from "@/lib/auth/current-user";
 import type { UserRole } from "@/lib/types/database";
+import type { LoginState } from "./types";
 
-export interface LoginState {
-  error: string | null;
-}
-
-export const initialLoginState: LoginState = { error: null };
-
-/**
- * Server Action untuk proses login. Menerima `redirectTo` opsional (dikirim
- * lewat hidden field) supaya pengguna yang diarahkan ke /login dari halaman
- * terproteksi bisa kembali ke halaman tujuannya semula setelah berhasil masuk.
- */
 export async function login(
   _prevState: LoginState,
   formData: FormData,
@@ -47,8 +37,7 @@ export async function login(
 
   if (!profile) {
     return {
-      error:
-        "Akun ditemukan tetapi profil belum lengkap. Hubungi Admin Pusat.",
+      error: "Akun ditemukan tetapi profil belum lengkap. Hubungi Admin Pusat.",
     };
   }
 

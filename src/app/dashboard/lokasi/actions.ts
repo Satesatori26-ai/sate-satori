@@ -3,16 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import type { LocationType } from "@/lib/types/database";
-
-export interface LocationFormState {
-  error: string | null;
-  success: boolean;
-}
-
-export const initialLocationFormState: LocationFormState = {
-  error: null,
-  success: false,
-};
+import type { LocationFormState } from "./types";
 
 interface ParsedLocationInput {
   name: string;

@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { login, initialLoginState } from "./actions";
+import { login } from "./actions";
+import { initialLoginState } from "./types";
 
 export function LoginForm({ redirectTo }: { redirectTo: string }) {
   const [state, formAction, isPending] = useActionState(
